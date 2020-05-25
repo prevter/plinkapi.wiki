@@ -13,7 +13,7 @@ headers = {
     "Host": "plink.tech",
 }
 phone = input("Введите ваш телефон >> ")
-#r1 = requests.post(api+"register/","{\"phone\" : "+phone+"}",headers=headers)
+r1 = requests.post(api+"register/","{\"phone\" : "+phone+"}",headers=headers)
 code = input("Введите код из смс >> ")
 r2 = requests.post(api+"activate/","{\"phone\" : "+phone+",\"token\" : "+code+"}",headers=headers)
 print(r2.text)
